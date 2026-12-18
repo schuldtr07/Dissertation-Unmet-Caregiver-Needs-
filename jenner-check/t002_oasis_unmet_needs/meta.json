@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_oasis_unmet_needs",
+  "source_file": "Dissertation Code.sas",
+  "source_blob_sha": "4b37bf61ffddf2eea74cadfc9e8b46c94af8aa44",
+  "source_commit": "ee9cbfe5e6535ebcee37e1f0bcd9b12006497903",
+  "notes": "OASIS unmet-caregiver-need flags (array loop over the M2102 items, severity, risk, ADL/IADL indicators, 2015 start-of-care filter). Runs on a 10-row stand-in OASIS file; the one PROC FREQ that names psc_hosp/community (variables the script renames earlier) is left out."
+}

@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_mbsf_cohort",
+  "source_file": "Dissertation Code.sas",
+  "source_blob_sha": "4b37bf61ffddf2eea74cadfc9e8b46c94af8aa44",
+  "source_commit": "ee9cbfe5e6535ebcee37e1f0bcd9b12006497903",
+  "notes": "Beneficiary cohort build from the MBSF summary file (FIPS check, race/sex/dual flags, Part A/B month array, inclusion filter). Runs on a 12-row stand-in MBSF file; both libname lines moved to autoexec."
+}

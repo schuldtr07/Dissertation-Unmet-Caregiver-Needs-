@@ -1,0 +1,99 @@
+                                                   The Jenner System               06:05 Friday, December 18, 2026     1
+
+                                                   The FREQ Procedure
+
+                                                                Cumulative    Cumulative
+                                nfp    Frequency     Percent     Frequency      Percent
+                                --------------------------------------------------------
+                                  0           6       66.67             6        66.67
+                                  2           3       33.33             9       100.00
+
+                                                               Cumulative    Cumulative
+                                fp    Frequency     Percent     Frequency      Percent
+                                -------------------------------------------------------
+                                 0           7       77.78             7        77.78
+                                 1           2       22.22             9       100.00
+
+                                                                Cumulative    Cumulative
+                                gov    Frequency     Percent     Frequency      Percent
+                                --------------------------------------------------------
+                                  0           7       77.78             7        77.78
+                                  3           2       22.22             9       100.00
+
+                                                                 Cumulative    Cumulative
+                               other    Frequency     Percent     Frequency      Percent
+                               ----------------------------------------------------------
+                                   0           8       88.89             8        88.89
+                                   4           1       11.11             9       100.00
+                                check to see what types of patients have negative outcome                              2
+                                                                                   06:05 Friday, December 18, 2026
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                             hosp_stay    Frequency     Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                                     0           3       75.00             3        75.00
+                                     1           1       25.00             4       100.00
+
+                                                                  Cumulative    Cumulative
+                             snf_stay    Frequency     Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                                    0           4      100.00             4       100.00
+
+                                                                   Cumulative    Cumulative
+                             long_stay    Frequency     Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                                     0           3       75.00             3        75.00
+                                     1           1       25.00             4       100.00
+
+                                                                 Cumulative    Cumulative
+                               death    Frequency     Percent     Frequency      Percent
+                               ----------------------------------------------------------
+                                   0           4      100.00             4       100.00
+                                check to see what types of patients have negative outcome                              3
+                                                                                   06:05 Friday, December 18, 2026
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                             hosp_stay    Frequency     Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                                     0           2       66.67             2        66.67
+                                     1           1       33.33             3       100.00
+
+                                                                  Cumulative    Cumulative
+                             snf_stay    Frequency     Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                                    0           1       33.33             1        33.33
+                                    1           2       66.67             3       100.00
+
+                                                                   Cumulative    Cumulative
+                             long_stay    Frequency     Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                                     0           3      100.00             3       100.00
+
+                                                                 Cumulative    Cumulative
+                               death    Frequency     Percent     Frequency      Percent
+                               ----------------------------------------------------------
+                                   0           3      100.00             3       100.00
+                                          Patient Outcomes by Type of Patient      06:05 Friday, December 18, 2026     4
+
+      ------------------------------------------------------------------------------------------------------------
+      |                            |     post_acute_pat      |      community_pat      |        psc_other        |
+      |                            |-------------------------+-------------------------+-------------------------|
+      |                            |     N      |   PctSum   |     N      |   PctSum   |     N      |   PctSum   |
+      |----------------------------+------------+------------+------------+------------+------------+------------|
+      |outcomes                    |            |            |            |            |            |            |
+      |----------------------------|            |            |            |            |            |            |
+      |Deat                        |        1.00|        0.00|        1.00|        0.00|        1.00|       50.00|
+      |----------------------------+------------+------------+------------+------------+------------+------------|
+      |Hosp                        |        2.00|       33.33|        2.00|       25.00|        2.00|        0.00|
+      |----------------------------+------------+------------+------------+------------+------------+------------|
+      |Long                        |        1.00|        0.00|        1.00|       25.00|        1.00|        0.00|
+      |----------------------------+------------+------------+------------+------------+------------+------------|
+      |None                        |        3.00|        0.00|        3.00|       50.00|        3.00|       50.00|
+      |----------------------------+------------+------------+------------+------------+------------+------------|
+      |SNF                         |        2.00|       66.67|        2.00|        0.00|        2.00|        0.00|
+      ------------------------------------------------------------------------------------------------------------
+

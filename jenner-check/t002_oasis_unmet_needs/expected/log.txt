@@ -1,0 +1,295 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* stand-in for the restricted OASIS extract that Dissertation Code.sas reads from dis.mbsf_oasis:
+4             same column names, 10 made-up start-of-care assessments with deterministic code values */
+5          libname dis ".";
+NOTE: Libref DIS was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_ded7dc4a1ee74d45ac94894bdcb4bf1c
+6          data dis.mbsf_oasis;
+7            length bene_id $6 M0100_ASSMT_REASON M1000_DC_IPPS_14_DA M1000_DC_IRF_14_DA M1000_DC_LTC_14_DA M1000_DC_LTCH_14_DA M1000_DC_NON_14_DA M1000_DC_OTH_14_DA M1000_DC_PSYCH_14_DA M1000_DC_SNF_14_DA M1020_PRI_DGN_SEV M1022_OTH_DGN1_SEV M1022_OTH_DGN2_SEV M1022_OTH_DGN3_SEV M1022_OTH_DGN4_SEV M1022_OTH_DGN5_SEV M1030_THH_ENT_NUTR M1030_THH_IV_INFUS M1030_THH_NONE_ABV M1030_THH_PAR_NUTR M1034_PTNT_OVRAL_STUS M1036_RSK_Alcohol M1036_RSK_drugs M1036_RSK_obesity M1036_RSK_smoking M1036_RSK_uk M1100_PTNT_LVG_STUTN M1242_PAIN_FREQ_ACTVTY_MVMT M1306_UNHLD_stg2_prsr_ulcr m1340_srgcl_wnd_prsnt m1350_lesion_open_wnd m1400_when_dyspnic m1410_resptx_airpr m1410_resptx_oxygn m1410_resptx_vent M1600_uti m1615_incntnt_timing m1620_bwl_incont m1700_cog_function m1730_phq2_dprsn m1740_bd_delusions m1740_bd_imp_dcsn m1740_bd_mem_dfict m1740_bd_physical m1740_bd_soc_inapp m1740_bd_verbal m1800_cu_grooming m1810_cu_dress_upr m1820_cu_dress_low m1830_crnt_bathg m1840_cur_toiltg m1845_cur_toiltg_hygn m1850_cur_trnsfrng m1860_crnt_ambltn m1870_cu_feeding m1910_mlt_fctr_fall_risk_asmt M2102_CARE_ASTNC_EQUIP_CD M2102_CARE_TYPE_SRC_ADL M2102_CARE_TYPE_SRC_ADVCY M2102_CARE_TYPE_SRC_IADL M2102_CARE_TYPE_SRC_MDCTN M2102_CARE_TYPE_SRC_PRCDR M2102_CARE_TYPE_SRC_SPRVSN $2;
+8            array flg(*) M1000_DC_IPPS_14_DA M1000_DC_IRF_14_DA M1000_DC_LTC_14_DA M1000_DC_LTCH_14_DA M1000_DC_NON_14_DA M1000_DC_OTH_14_DA M1000_DC_PSYCH_14_DA M1000_DC_SNF_14_DA M1030_THH_ENT_NUTR M1030_THH_IV_INFUS M1030_THH_NONE_ABV M1030_THH_PAR_NUTR M1036_RSK_Alcohol M1036_RSK_drugs M1036_RSK_obesity M1036_RSK_smoking M1036_RSK_uk M1306_UNHLD_stg2_prsr_ulcr m1410_resptx_airpr m1410_resptx_oxygn m1410_resptx_vent m1740_bd_delusions m1740_bd_imp_dcsn m1740_bd_mem_dfict m1740_bd_physical m1740_bd_soc_inapp m1740_bd_verbal;
+9            array cod(*) M0100_ASSMT_REASON M1020_PRI_DGN_SEV M1022_OTH_DGN1_SEV M1022_OTH_DGN2_SEV M1022_OTH_DGN3_SEV M1022_OTH_DGN4_SEV M1022_OTH_DGN5_SEV M1034_PTNT_OVRAL_STUS M1100_PTNT_LVG_STUTN M1242_PAIN_FREQ_ACTVTY_MVMT m1340_srgcl_wnd_prsnt m1350_lesion_open_wnd m1400_when_dyspnic M1600_uti m1615_incntnt_timing m1620_bwl_incont m1700_cog_function m1730_phq2_dprsn m1800_cu_grooming m1810_cu_dress_upr m1820_cu_dress_low m1830_crnt_bathg m1840_cur_toiltg m1845_cur_toiltg_hygn m1850_cur_trnsfrng m1860_crnt_ambltn m1870_cu_feeding m1910_mlt_fctr_fall_risk_asmt M2102_CARE_ASTNC_EQUIP_CD M2102_CARE_TYPE_SRC_ADL M2102_CARE_TYPE_SRC_ADVCY M2102_CARE_TYPE_SRC_IADL M2102_CARE_TYPE_SRC_MDCTN M2102_CARE_TYPE_SRC_PRCDR M2102_CARE_TYPE_SRC_SPRVSN;
+10           do n = 1 to 10;
+11             bene_id = cats("B", put(n, z5.));
+12             do i = 1 to dim(flg); flg(i) = cats(mod(n + i, 2)); end;
+13             do i = 1 to dim(cod); cod(i) = put(mod(n * 2 + i, 6), z2.); end;
+14             M0100_ASSMT_REASON = "01";
+15             M0030_SOC_DT = '15JAN2015'd + n * 30;
+16             output;
+17           end;
+18           format M0030_SOC_DT date9.;
+19           drop n i;
+20         run;
+
+NOTE: The data set DIS.MBSF_OASIS has 10 observations and 64 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+21
+22         /*** Now to start working on the identfying variables for unmet caregiver needs**/
+23         data measures;
+24         	set dis.mbsf_oasis;
+25         		/** Array do loop to work through the variables all at once. Increase efficiency **/
+26         		array unor(7) M2102_CARE_TYPE_SRC_ADL M2102_CARE_TYPE_SRC_IADL M2102_CARE_TYPE_SRC_MDCTN M2102_CARE_TYPE_SRC_PRCDR M2102_CARE_ASTNC_EQUIP_CD M2102_CARE_TYPE_SRC_SPRVSN M2102_CARE_TYPE_SRC_ADVCY;
+27         	array un(7) un_adl un_iadl un_mdctn un_equip un_prcdr un_sprvsn un_advcy;
+28         		do index = 1 to 7;
+29         			if unor(index) = "02" | unor(index) = "03" | unor(index) = "04" | unor(index) = "05" then un(index) = 1;
+30         				else un(index) = 0;
+31         			if unor(index) = "." then un(index) = .;
+32         		end;
+33         			run;
+
+NOTE: There were 10 observations read from the data set DIS.MBSF_OASIS.
+NOTE: The data set WORK.MEASURES has 10 observations and 72 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+34         /*** check to make sure the array system worked correctly**/
+35         title 'Check Management Variables for Any Values';
+36         proc freq data = measures ;
+37         table un_adl un_iadl un_mdctn un_equip un_prcdr un_sprvsn un_advcy;
+38         run;
+NOTE: There were 10 observations read from the data set WORK.MEASURES.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+39         /* Insure I have only start of care assessments*/
+40         proc freq;
+41         title 'Check the M0100 variable values';
+42         table M0100_ASSMT_REASON;
+43         run;
+NOTE: There were 10 observations read from the data set WORK.MEASURES.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+44         /* Identify where patient is sourced from whether they are post-acute or a community based patient*/
+45         data p5;
+46         	set measures;
+47         		if M1000_DC_IPPS_14_DA = "1" then post_acute_pat = 1;
+48         			else post_acute_pat = 0;
+49         		if M1000_DC_NON_14_DA = "1" then community_pat = 1;
+50         			else community_pat = 0;
+51
+52         		psc_other = 0;
+53         		if M1000_DC_IRF_14_DA = "1" then psc_other = 1;
+54                 if M1000_DC_LTC_14_DA = "1" then psc_other = 1;
+55         		if M1000_DC_LTCH_14_DA = "1" then psc_other = 1;
+56         		if M1000_DC_OTH_14_DA = "1" then psc_other = 1;
+57         		if M1000_DC_PSYCH_14_DA = "1" then psc_other = 1;
+58         		if M1000_DC_SNF_14_DA = "1" then psc_other = 1;
+59         			run;
+
+NOTE: There were 10 observations read from the data set WORK.MEASURES.
+NOTE: The data set WORK.P5 has 10 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+60
+61         proc freq;
+62         title "Check what kind of data in Severity Diag";
+63         table M1022_OTH_DGN1_SEV M1100_PTNT_LVG_STUTN;
+64         run;
+NOTE: There were 10 observations read from the data set WORK.P5.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+65
+66         /* Diagnosis Severity variable*/
+67         data p5_2;
+68         	set p5;
+69         		if M1020_PRI_DGN_SEV = "02" then p_sever_mid = 1;
+70         			else p_sever_mid = 0;
+71         		if M1020_PRI_DGN_SEV = "03" or M1020_PRI_DGN_SEV = "04" then p_sever_high = 1;
+72         			else p_sever_high = 0;
+73
+74         	 	nd_sever_high = 0;
+75         	 		if M1022_OTH_DGN1_SEV = "03" then nd_sever_high = 1;
+76         			if M1022_OTH_DGN2_SEV = "03" then nd_sever_high = 1;
+77         			if M1022_OTH_DGN3_SEV = "03" then nd_sever_high = 1;
+78         			if M1022_OTH_DGN4_SEV = "03" then nd_sever_high = 1;
+79         			if M1022_OTH_DGN5_SEV = "03" then nd_sever_high = 1;
+80
+81         			if M1022_OTH_DGN1_SEV = "04" then nd_sever_high = 1;
+82         			if M1022_OTH_DGN2_SEV = "04" then nd_sever_high = 1;
+83         			if M1022_OTH_DGN3_SEV = "04" then nd_sever_high = 1;
+84         			if M1022_OTH_DGN4_SEV = "04" then nd_sever_high = 1;
+85         			if M1022_OTH_DGN5_SEV = "04" then nd_sever_high = 1;
+86
+87         		nutrition = 0;
+88         		if M1030_THH_ENT_NUTR = "1" then nutrition = 1;
+89         		if M1030_THH_IV_INFUS  = "1" then nutrition = 1;
+90         		if M1030_THH_NONE_ABV  = "1" then nutrition = 1;
+91         		if M1030_THH_PAR_NUTR  = "1" then nutrition = 1;
+92
+93         		stable = 0;
+94         		if M1034_PTNT_OVRAL_STUS = '00' then stable = 1;
+95         		if M1034_PTNT_OVRAL_STUS = '01' then stable = 1;
+96         		if M1034_PTNT_OVRAL_STUS = '.' then stable = .;
+97
+98
+99         		risk = 0;
+100        		if M1036_RSK_Alcohol = '1' then risk = 1;
+101        		if M1036_RSK_drugs = '1' then risk = 1;
+102        		if M1036_RSK_obesity =  '1' then risk = 1;
+103        		if M1036_RSK_smoking = '1' then risk = 1;
+104        		if M1036_RSK_uk = '1' then risk = .;
+105
+106        		lives_with = 0;
+107        		if M1100_PTNT_LVG_STUTN = "06" or "07" or "08" or "09" or "10" then lives_with = 1;
+108
+109        		alone_ass = 0;
+110        		if M1100_PTNT_LVG_STUTN = "01" then alone_ass = 1;
+111        		if M1100_PTNT_LVG_STUTN = "02" then alone_ass = 1;
+112        		if M1100_PTNT_LVG_STUTN = "03" then alone_ass = 1;
+113        		if M1100_PTNT_LVG_STUTN = "04" then alone_ass = 1;
+114
+115        		pain1 = 0;
+116        		if M1242_PAIN_FREQ_ACTVTY_MVMT = '02' then pain1 = 1;
+117        		if M1242_PAIN_FREQ_ACTVTY_MVMT = '03' then pain1 = 1;
+118
+119        		pain2 = 0;
+120        		if M1242_PAIN_FREQ_ACTVTY_MVMT = '04' then pain2 = 1;
+121
+122        			run;
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      107:37   107:45   107:53   107:61
+
+NOTE: There were 10 observations read from the data set WORK.P5.
+NOTE: The data set WORK.P5_2 has 10 observations and 85 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+123        /** moving on to variables on page 6 of the paper */
+124        data p6;
+125        	set p5_2;
+126
+127
+128        		if M1306_UNHLD_stg2_prsr_ulcr = "1" then ulcer2_up = 1;
+129        			else ulcer2_up = 0;
+130
+131        		surg_wd_lesion = 0;
+132        		if m1340_srgcl_wnd_prsnt = "01" or m1340_srgcl_wnd_prsnt = "02" then surg_wd_lesion = 1;
+133        		if m1350_lesion_open_wnd = "01" then surg_wd_lesion = 1;
+134
+135        		dyspenic = 0;
+136        		if m1400_when_dyspnic = "02" or m1400_when_dyspnic = "03" or m1400_when_dyspnic = "04" then dyspenic = 1;
+137
+138        		respritory = 0;
+139        		if m1410_resptx_airpr = "1" then respritory = 1;
+140         		if m1410_resptx_oxygn  = "1" then respritory = 1;
+141        		if m1410_resptx_vent = "1" then respritory = 1;
+142
+143        		uti = 0;
+144        		if  M1600_uti = "01" then uti = 1;
+145        		if   M1600_uti   = "." or  M1600_uti  = "UK" then uti = .;
+146
+147
+148        		if m1615_incntnt_timing = "02" or m1615_incntnt_timing = "03" or m1615_incntnt_timing = "04" then u_incntn = 1;
+149        			else u_incntn = 0;
+150        		if m1620_bwl_incont = "02" or m1620_bwl_incont = "03" or m1620_bwl_incont ="04" or m1620_bwl_incont = "05" then bwl_incntn = 1;
+151        			else bwl_incntn = 0;
+152
+153        		if m1700_cog_function = "01" or m1700_cog_function = "02" then cog_fun_mild = 1;
+154        			else cog_fun_mild = 0;
+155
+156        		if m1700_cog_function = "03" or m1700_cog_function = "04" then cog_fun_high = 1;
+157        			else cog_fun_high = 0;
+158
+159        		if  m1730_phq2_dprsn = "01" THEN depression_mid = 1;
+160        			else depression_mid = 0;
+161        		if  m1730_phq2_dprsn = "NA" THEN depression_mid = .;
+162
+163        		if  m1730_phq2_dprsn = "02" or  m1730_phq2_dprsn = "03" THEN depression_high = 1;
+164        			else depression_high = 0;
+165        		if  m1730_phq2_dprsn = "NA" THEN depression_high = .;
+166
+167        		d_impaired = 0;
+168        		if m1740_bd_delusions = "1" then bd_impaired = 1;
+169        		if m1740_bd_imp_dcsn  = "1" then bd_impaired = 1;
+170        		if m1740_bd_mem_dfict   = "1" then bd_impaired = 1;
+171        		if m1740_bd_physical  = "1" then bd_impaired = 1;
+172        		if m1740_bd_soc_inapp = "1" then bd_impaired = 1;
+173        		if m1740_bd_delusions = "1" then bd_impaired = 1;
+174        		if m1740_bd_verbal = "1" then bd_impaired = 1;
+175
+176        		run;
+
+NOTE: There were 10 observations read from the data set WORK.P5_2.
+NOTE: The data set WORK.P6 has 10 observations and 98 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+177        /* Page 7 of the packet variables */
+178        data p7;
+179        	set p6;
+180
+181        	if m1800_cu_grooming = "01" or m1800_cu_grooming = "02" or m1800_cu_grooming = "03" then groom = 1;
+182        		else groom = 0;
+183
+184        	if m1810_cu_dress_upr = "01" or m1810_cu_dress_upr = "02" or m1810_cu_dress_upr = "03" then dress_up = 1;
+185        		else dress_up = 0;
+186
+187        	if m1820_cu_dress_low = "01" or m1820_cu_dress_low = "02" or m1820_cu_dress_low = "03" then dress_down = 1;
+188        		else dress_down = 0;
+189
+190        	if m1830_crnt_bathg = "02" or m1830_crnt_bathg = "03" or m1830_crnt_bathg = "04" or m1830_crnt_bathg = "05" then bath = 1;
+191        		else bath = 0;
+192
+193        	if m1840_cur_toiltg = "01" or m1840_cur_toiltg = "02" or m1840_cur_toiltg = "03" or m1840_cur_toiltg = "04" then toliet = 1;
+194        		else toliet = 0;
+195
+196        	if m1845_cur_toiltg_hygn = "01" or m1845_cur_toiltg_hygn = "02"  or m1845_cur_toiltg_hygn = "03" then hygiene = 1;
+197        		else hygiene = 0;
+198
+199        	if m1850_cur_trnsfrng = "02" or m1850_cur_trnsfrng = "03" or m1850_cur_trnsfrng= "04" or m1850_cur_trnsfrng = "05" then transfer = 1;
+200        		else transfer = 0;
+201
+202        	if m1860_crnt_ambltn = "02" or m1860_crnt_ambltn = "03" or m1860_crnt_ambltn = "04" or m1860_crnt_ambltn = "05" or m1860_crnt_ambltn = "06" then ambu = 1;
+203        		else ambu = 0;
+204
+205        	if m1870_cu_feeding = "01" or m1870_cu_feeding = "02" or m1870_cu_feeding = "03" or m1870_cu_feeding = "04" or m1870_cu_feeding = "05" then feeding = 1;
+206        		else feeding = 0;
+207
+208        	if m1910_mlt_fctr_fall_risk_asmt = "02" then fall_risk = 1;
+209        		else fall_risk = 0;
+210
+211        			run;
+
+NOTE: There were 10 observations read from the data set WORK.P6.
+NOTE: The data set WORK.P7 has 10 observations and 108 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+212        /* Completed building of the OASIS data set now I need to drop observations in december or from prior year*/
+213        data dis.mbsf_oasis_comp;
+214        	set p7;
+215        	if M0030_SOC_DT lt '01JAN2015'd or M0030_SOC_DT gt '01DEC2015'd then delete;
+216        	run;
+
+NOTE: There were 10 observations read from the data set WORK.P7.
+NOTE: The data set DIS.MBSF_OASIS_COMP has 10 observations and 108 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+

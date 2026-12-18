@@ -1,0 +1,21 @@
+{
+  "_captured_at": "2026-12-18T06:05:17.993532Z",
+  "_captured_run_id": "r_ab945948a29749ad94345a927d0ad58b",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: The data set POS.POS_2015 has 6 observations and 7 variables.",
+    "NOTE: The data set DIS.FULL_SET has 10 observations and 10 variables.",
+    "NOTE: The data set WORK.POS has 5 observations and 6 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": [
+      "The variable M0010_MEDICARE_ID in the DROP, KEEP, or RENAME list has never been referenced."
+    ]
+  }
+}

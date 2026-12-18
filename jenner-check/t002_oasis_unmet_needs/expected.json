@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-18T06:05:16.531685Z",
+  "_captured_run_id": "r_ded7dc4a1ee74d45ac94894bdcb4bf1c",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set DIS.MBSF_OASIS has 10 observations and 64 variables.",
+    "NOTE: The data set WORK.MEASURES has 10 observations and 72 variables.",
+    "NOTE: The data set WORK.P5 has 10 observations and 75 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

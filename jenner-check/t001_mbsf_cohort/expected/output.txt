@@ -1,0 +1,33 @@
+                                   Check on discrepencies in the Jan to Dec Fips code                                  1
+                                                                                   06:05 Friday, December 18, 2026
+                                                       By patient
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            fips_check    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                                     1          12      100.00            12       100.00
+                                   Check on discrepencies in the Jan to Dec Fips code                                  2
+                                                                                   06:05 Friday, December 18, 2026
+                                                       By patient
+
+                                                   The FREQ Procedure
+
+                                                                          Cumulative    Cumulative
+                     MDCR_ENTLMT_BUYIN_IND_01    Frequency     Percent     Frequency      Percent
+                     -----------------------------------------------------------------------------
+                     0                                  1        9.09             1         9.09
+                     3                                  8       72.73             9        81.82
+                     C                                  2       18.18            11       100.00
+                                   Check on discrepencies in the Jan to Dec Fips code                                  3
+                                                                                   06:05 Friday, December 18, 2026
+                                                       By patient
+
+                                                   The FREQ Procedure
+
+                                                                  Cumulative    Cumulative
+                             total_ab    Frequency     Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                                    2           1        9.09             1         9.09
+                                    8          10       90.91            11       100.00

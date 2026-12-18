@@ -1,0 +1,31 @@
+/* cap input rows for the captured run */
+options obs=100;
+/* stand-in for the restricted CMS MBSF extract: same column names, 12 made-up beneficiaries */
+libname mbsf ".";
+data mbsf.mbsf_abcd_summary;
+  length bene_id $6 state_code $2 county_cd $3 zip_cd $5 state_cnty_fips_cd_01 $5 SEX_IDENT_CD $1 rti_race_cd $1
+         MDCR_ENTLMT_BUYIN_IND_01 MDCR_ENTLMT_BUYIN_IND_02 MDCR_ENTLMT_BUYIN_IND_03 MDCR_ENTLMT_BUYIN_IND_04
+         MDCR_ENTLMT_BUYIN_IND_05 MDCR_ENTLMT_BUYIN_IND_06 MDCR_ENTLMT_BUYIN_IND_07 MDCR_ENTLMT_BUYIN_IND_08
+         MDCR_ENTLMT_BUYIN_IND_09 MDCR_ENTLMT_BUYIN_IND_10 MDCR_ENTLMT_BUYIN_IND_11 MDCR_ENTLMT_BUYIN_IND_12 $1;
+  input bene_id $ state_code $ county_cd $ zip_cd $ state_cnty_fips_cd_01 $ AGE_AT_END_REF_YR SEX_IDENT_CD $ rti_race_cd $
+        DUAL_ELGBL_MONS BENE_HMO_CVRAGE_TOT_MONS bene_death_dt : date9. buyin $;
+  array b(12) MDCR_ENTLMT_BUYIN_IND_01-MDCR_ENTLMT_BUYIN_IND_12;
+  do i = 1 to 12; b(i) = substr(buyin, i, 1); end;
+  drop i buyin;
+  format bene_death_dt date9.;
+datalines;
+B00001 34 010 08540 34021 72 2 1 0  6 . 3333333333CC
+B00002 34 020 08701 34029 68 1 2 12 0 . CCCCCCCCCCCC
+B00003 05 030 90001 05037 81 2 5 3  0 . 3333333333
+B00004 33 040 02801 33005 59 1 1 0  0 . 333333333333
+B00005 36 050 10001 36061 77 1 3 0  0 15JUL2015 3333333333CC
+B00006 10 060 19801 10003 70 2 4 7  4 . 3333333333CC
+B00007 54 070 96799 54001 66 1 1 0  0 . 333333333333
+B00008 22 080 70112 22071 90 2 6 12 0 . CCCCCCCCCCCC
+B00009 12 090 33101 12086 75 2 0 1  0 . 333333333333
+B00010 45 100 29201 45079 83 1 2 0  1 . 333333333333
+B00011 06 110 90210 06037 65 2 1 0  0 . 0000003333CC
+B00012 39 120 44101 39035 71 1 5 0  0 . 333333333333
+;
+run;
+libname dis ".";

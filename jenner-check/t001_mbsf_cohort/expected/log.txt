@@ -1,0 +1,298 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* stand-in for the restricted CMS MBSF extract: same column names, 12 made-up beneficiaries */
+4          libname mbsf ".";
+NOTE: Libref MBSF was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_5d7562dfd3264a89a7b69d5407b651bc
+5          data mbsf.mbsf_abcd_summary;
+6            length bene_id $6 state_code $2 county_cd $3 zip_cd $5 state_cnty_fips_cd_01 $5 SEX_IDENT_CD $1 rti_race_cd $1
+7                   MDCR_ENTLMT_BUYIN_IND_01 MDCR_ENTLMT_BUYIN_IND_02 MDCR_ENTLMT_BUYIN_IND_03 MDCR_ENTLMT_BUYIN_IND_04
+8                   MDCR_ENTLMT_BUYIN_IND_05 MDCR_ENTLMT_BUYIN_IND_06 MDCR_ENTLMT_BUYIN_IND_07 MDCR_ENTLMT_BUYIN_IND_08
+9                   MDCR_ENTLMT_BUYIN_IND_09 MDCR_ENTLMT_BUYIN_IND_10 MDCR_ENTLMT_BUYIN_IND_11 MDCR_ENTLMT_BUYIN_IND_12 $1;
+10           input bene_id $ state_code $ county_cd $ zip_cd $ state_cnty_fips_cd_01 $ AGE_AT_END_REF_YR SEX_IDENT_CD $ rti_race_cd $
+11                 DUAL_ELGBL_MONS BENE_HMO_CVRAGE_TOT_MONS bene_death_dt : date9. buyin $;
+12           array b(12) MDCR_ENTLMT_BUYIN_IND_01-MDCR_ENTLMT_BUYIN_IND_12;
+13           do i = 1 to 12; b(i) = substr(buyin, i, 1); end;
+14           drop i buyin;
+15           format bene_death_dt date9.;
+16         datalines;
+29         ;
+30         run;
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+RULE:     ----+----1----+----2----+----3----+----4----+----5----+----6
+17        B00001 34 010 08540 34021 72 2 1 0  6 . 3333333333CC
+bene_id=B00001 state_code=34 county_cd=010 zip_cd=08540 state_cnty_fips_cd_01=34021 SEX_IDENT_CD=2 rti_race_cd=1
+MDCR_ENTLMT_BUYIN_IND_01=3 MDCR_ENTLMT_BUYIN_IND_02=3 MDCR_ENTLMT_BUYIN_IND_03=3 MDCR_ENTLMT_BUYIN_IND_04=3
+MDCR_ENTLMT_BUYIN_IND_05=3 MDCR_ENTLMT_BUYIN_IND_06=3 MDCR_ENTLMT_BUYIN_IND_07=3 MDCR_ENTLMT_BUYIN_IND_08=3
+MDCR_ENTLMT_BUYIN_IND_09=  MDCR_ENTLMT_BUYIN_IND_10=  MDCR_ENTLMT_BUYIN_IND_11=  MDCR_ENTLMT_BUYIN_IND_12= 
+AGE_AT_END_REF_YR=72 DUAL_ELGBL_MONS=0 BENE_HMO_CVRAGE_TOT_MONS=6 bene_death_dt=. buyin=33333333 i=13 _ERROR_=1 _N_=1
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+18        B00002 34 020 08701 34029 68 1 2 12 0 . CCCCCCCCCCCC
+bene_id=B00002 state_code=34 county_cd=020 zip_cd=08701 state_cnty_fips_cd_01=34029 SEX_IDENT_CD=1 rti_race_cd=2
+MDCR_ENTLMT_BUYIN_IND_01=C MDCR_ENTLMT_BUYIN_IND_02=C MDCR_ENTLMT_BUYIN_IND_03=C MDCR_ENTLMT_BUYIN_IND_04=C
+MDCR_ENTLMT_BUYIN_IND_05=C MDCR_ENTLMT_BUYIN_IND_06=C MDCR_ENTLMT_BUYIN_IND_07=C MDCR_ENTLMT_BUYIN_IND_08=C
+MDCR_ENTLMT_BUYIN_IND_09=  MDCR_ENTLMT_BUYIN_IND_10=  MDCR_ENTLMT_BUYIN_IND_11=  MDCR_ENTLMT_BUYIN_IND_12= 
+AGE_AT_END_REF_YR=68 DUAL_ELGBL_MONS=12 BENE_HMO_CVRAGE_TOT_MONS=0 bene_death_dt=. buyin=CCCCCCCC i=13 _ERROR_=1 _N_=2
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+19        B00003 05 030 90001 05037 81 2 5 3  0 . 3333333333
+bene_id=B00003 state_code=05 county_cd=030 zip_cd=90001 state_cnty_fips_cd_01=05037 SEX_IDENT_CD=2 rti_race_cd=5
+MDCR_ENTLMT_BUYIN_IND_01=3 MDCR_ENTLMT_BUYIN_IND_02=3 MDCR_ENTLMT_BUYIN_IND_03=3 MDCR_ENTLMT_BUYIN_IND_04=3
+MDCR_ENTLMT_BUYIN_IND_05=3 MDCR_ENTLMT_BUYIN_IND_06=3 MDCR_ENTLMT_BUYIN_IND_07=3 MDCR_ENTLMT_BUYIN_IND_08=3
+MDCR_ENTLMT_BUYIN_IND_09=  MDCR_ENTLMT_BUYIN_IND_10=  MDCR_ENTLMT_BUYIN_IND_11=  MDCR_ENTLMT_BUYIN_IND_12= 
+AGE_AT_END_REF_YR=81 DUAL_ELGBL_MONS=3 BENE_HMO_CVRAGE_TOT_MONS=0 bene_death_dt=. buyin=33333333 i=13 _ERROR_=1 _N_=3
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+20        B00004 33 040 02801 33005 59 1 1 0  0 . 333333333333
+bene_id=B00004 state_code=33 county_cd=040 zip_cd=02801 state_cnty_fips_cd_01=33005 SEX_IDENT_CD=1 rti_race_cd=1
+MDCR_ENTLMT_BUYIN_IND_01=3 MDCR_ENTLMT_BUYIN_IND_02=3 MDCR_ENTLMT_BUYIN_IND_03=3 MDCR_ENTLMT_BUYIN_IND_04=3
+MDCR_ENTLMT_BUYIN_IND_05=3 MDCR_ENTLMT_BUYIN_IND_06=3 MDCR_ENTLMT_BUYIN_IND_07=3 MDCR_ENTLMT_BUYIN_IND_08=3
+MDCR_ENTLMT_BUYIN_IND_09=  MDCR_ENTLMT_BUYIN_IND_10=  MDCR_ENTLMT_BUYIN_IND_11=  MDCR_ENTLMT_BUYIN_IND_12= 
+AGE_AT_END_REF_YR=59 DUAL_ELGBL_MONS=0 BENE_HMO_CVRAGE_TOT_MONS=0 bene_death_dt=. buyin=33333333 i=13 _ERROR_=1 _N_=4
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+21        B00005 36 050 10001 36061 77 1 3 0  0 15JUL2015 3333333333CC
+bene_id=B00005 state_code=36 county_cd=050 zip_cd=10001 state_cnty_fips_cd_01=36061 SEX_IDENT_CD=1 rti_race_cd=3
+MDCR_ENTLMT_BUYIN_IND_01=3 MDCR_ENTLMT_BUYIN_IND_02=3 MDCR_ENTLMT_BUYIN_IND_03=3 MDCR_ENTLMT_BUYIN_IND_04=3
+MDCR_ENTLMT_BUYIN_IND_05=3 MDCR_ENTLMT_BUYIN_IND_06=3 MDCR_ENTLMT_BUYIN_IND_07=3 MDCR_ENTLMT_BUYIN_IND_08=3
+MDCR_ENTLMT_BUYIN_IND_09=  MDCR_ENTLMT_BUYIN_IND_10=  MDCR_ENTLMT_BUYIN_IND_11=  MDCR_ENTLMT_BUYIN_IND_12= 
+AGE_AT_END_REF_YR=77 DUAL_ELGBL_MONS=0 BENE_HMO_CVRAGE_TOT_MONS=0 bene_death_dt=15JUL2015 buyin=33333333 i=13 _ERROR_=1
+_N_=5
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+22        B00006 10 060 19801 10003 70 2 4 7  4 . 3333333333CC
+bene_id=B00006 state_code=10 county_cd=060 zip_cd=19801 state_cnty_fips_cd_01=10003 SEX_IDENT_CD=2 rti_race_cd=4
+MDCR_ENTLMT_BUYIN_IND_01=3 MDCR_ENTLMT_BUYIN_IND_02=3 MDCR_ENTLMT_BUYIN_IND_03=3 MDCR_ENTLMT_BUYIN_IND_04=3
+MDCR_ENTLMT_BUYIN_IND_05=3 MDCR_ENTLMT_BUYIN_IND_06=3 MDCR_ENTLMT_BUYIN_IND_07=3 MDCR_ENTLMT_BUYIN_IND_08=3
+MDCR_ENTLMT_BUYIN_IND_09=  MDCR_ENTLMT_BUYIN_IND_10=  MDCR_ENTLMT_BUYIN_IND_11=  MDCR_ENTLMT_BUYIN_IND_12= 
+AGE_AT_END_REF_YR=70 DUAL_ELGBL_MONS=7 BENE_HMO_CVRAGE_TOT_MONS=4 bene_death_dt=. buyin=33333333 i=13 _ERROR_=1 _N_=6
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+23        B00007 54 070 96799 54001 66 1 1 0  0 . 333333333333
+bene_id=B00007 state_code=54 county_cd=070 zip_cd=96799 state_cnty_fips_cd_01=54001 SEX_IDENT_CD=1 rti_race_cd=1
+MDCR_ENTLMT_BUYIN_IND_01=3 MDCR_ENTLMT_BUYIN_IND_02=3 MDCR_ENTLMT_BUYIN_IND_03=3 MDCR_ENTLMT_BUYIN_IND_04=3
+MDCR_ENTLMT_BUYIN_IND_05=3 MDCR_ENTLMT_BUYIN_IND_06=3 MDCR_ENTLMT_BUYIN_IND_07=3 MDCR_ENTLMT_BUYIN_IND_08=3
+MDCR_ENTLMT_BUYIN_IND_09=  MDCR_ENTLMT_BUYIN_IND_10=  MDCR_ENTLMT_BUYIN_IND_11=  MDCR_ENTLMT_BUYIN_IND_12= 
+AGE_AT_END_REF_YR=66 DUAL_ELGBL_MONS=0 BENE_HMO_CVRAGE_TOT_MONS=0 bene_death_dt=. buyin=33333333 i=13 _ERROR_=1 _N_=7
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+24        B00008 22 080 70112 22071 90 2 6 12 0 . CCCCCCCCCCCC
+bene_id=B00008 state_code=22 county_cd=080 zip_cd=70112 state_cnty_fips_cd_01=22071 SEX_IDENT_CD=2 rti_race_cd=6
+MDCR_ENTLMT_BUYIN_IND_01=C MDCR_ENTLMT_BUYIN_IND_02=C MDCR_ENTLMT_BUYIN_IND_03=C MDCR_ENTLMT_BUYIN_IND_04=C
+MDCR_ENTLMT_BUYIN_IND_05=C MDCR_ENTLMT_BUYIN_IND_06=C MDCR_ENTLMT_BUYIN_IND_07=C MDCR_ENTLMT_BUYIN_IND_08=C
+MDCR_ENTLMT_BUYIN_IND_09=  MDCR_ENTLMT_BUYIN_IND_10=  MDCR_ENTLMT_BUYIN_IND_11=  MDCR_ENTLMT_BUYIN_IND_12= 
+AGE_AT_END_REF_YR=90 DUAL_ELGBL_MONS=12 BENE_HMO_CVRAGE_TOT_MONS=0 bene_death_dt=. buyin=CCCCCCCC i=13 _ERROR_=1 _N_=8
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+25        B00009 12 090 33101 12086 75 2 0 1  0 . 333333333333
+bene_id=B00009 state_code=12 county_cd=090 zip_cd=33101 state_cnty_fips_cd_01=12086 SEX_IDENT_CD=2 rti_race_cd=0
+MDCR_ENTLMT_BUYIN_IND_01=3 MDCR_ENTLMT_BUYIN_IND_02=3 MDCR_ENTLMT_BUYIN_IND_03=3 MDCR_ENTLMT_BUYIN_IND_04=3
+MDCR_ENTLMT_BUYIN_IND_05=3 MDCR_ENTLMT_BUYIN_IND_06=3 MDCR_ENTLMT_BUYIN_IND_07=3 MDCR_ENTLMT_BUYIN_IND_08=3
+MDCR_ENTLMT_BUYIN_IND_09=  MDCR_ENTLMT_BUYIN_IND_10=  MDCR_ENTLMT_BUYIN_IND_11=  MDCR_ENTLMT_BUYIN_IND_12= 
+AGE_AT_END_REF_YR=75 DUAL_ELGBL_MONS=1 BENE_HMO_CVRAGE_TOT_MONS=0 bene_death_dt=. buyin=33333333 i=13 _ERROR_=1 _N_=9
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+26        B00010 45 100 29201 45079 83 1 2 0  1 . 333333333333
+bene_id=B00010 state_code=45 county_cd=100 zip_cd=29201 state_cnty_fips_cd_01=45079 SEX_IDENT_CD=1 rti_race_cd=2
+MDCR_ENTLMT_BUYIN_IND_01=3 MDCR_ENTLMT_BUYIN_IND_02=3 MDCR_ENTLMT_BUYIN_IND_03=3 MDCR_ENTLMT_BUYIN_IND_04=3
+MDCR_ENTLMT_BUYIN_IND_05=3 MDCR_ENTLMT_BUYIN_IND_06=3 MDCR_ENTLMT_BUYIN_IND_07=3 MDCR_ENTLMT_BUYIN_IND_08=3
+MDCR_ENTLMT_BUYIN_IND_09=  MDCR_ENTLMT_BUYIN_IND_10=  MDCR_ENTLMT_BUYIN_IND_11=  MDCR_ENTLMT_BUYIN_IND_12= 
+AGE_AT_END_REF_YR=83 DUAL_ELGBL_MONS=0 BENE_HMO_CVRAGE_TOT_MONS=1 bene_death_dt=. buyin=33333333 i=13 _ERROR_=1 _N_=10
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+27        B00011 06 110 90210 06037 65 2 1 0  0 . 0000003333CC
+bene_id=B00011 state_code=06 county_cd=110 zip_cd=90210 state_cnty_fips_cd_01=06037 SEX_IDENT_CD=2 rti_race_cd=1
+MDCR_ENTLMT_BUYIN_IND_01=0 MDCR_ENTLMT_BUYIN_IND_02=0 MDCR_ENTLMT_BUYIN_IND_03=0 MDCR_ENTLMT_BUYIN_IND_04=0
+MDCR_ENTLMT_BUYIN_IND_05=0 MDCR_ENTLMT_BUYIN_IND_06=0 MDCR_ENTLMT_BUYIN_IND_07=3 MDCR_ENTLMT_BUYIN_IND_08=3
+MDCR_ENTLMT_BUYIN_IND_09=  MDCR_ENTLMT_BUYIN_IND_10=  MDCR_ENTLMT_BUYIN_IND_11=  MDCR_ENTLMT_BUYIN_IND_12= 
+AGE_AT_END_REF_YR=65 DUAL_ELGBL_MONS=0 BENE_HMO_CVRAGE_TOT_MONS=0 bene_death_dt=. buyin=00000033 i=13 _ERROR_=1 _N_=11
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+NOTE: Invalid second argument to function SUBSTR at line 13 column 26.
+28        B00012 39 120 44101 39035 71 1 5 0  0 . 333333333333
+bene_id=B00012 state_code=39 county_cd=120 zip_cd=44101 state_cnty_fips_cd_01=39035 SEX_IDENT_CD=1 rti_race_cd=5
+MDCR_ENTLMT_BUYIN_IND_01=3 MDCR_ENTLMT_BUYIN_IND_02=3 MDCR_ENTLMT_BUYIN_IND_03=3 MDCR_ENTLMT_BUYIN_IND_04=3
+MDCR_ENTLMT_BUYIN_IND_05=3 MDCR_ENTLMT_BUYIN_IND_06=3 MDCR_ENTLMT_BUYIN_IND_07=3 MDCR_ENTLMT_BUYIN_IND_08=3
+MDCR_ENTLMT_BUYIN_IND_09=  MDCR_ENTLMT_BUYIN_IND_10=  MDCR_ENTLMT_BUYIN_IND_11=  MDCR_ENTLMT_BUYIN_IND_12= 
+AGE_AT_END_REF_YR=71 DUAL_ELGBL_MONS=0 BENE_HMO_CVRAGE_TOT_MONS=0 bene_death_dt=. buyin=33333333 i=13 _ERROR_=1 _N_=12
+
+NOTE: The data set MBSF.MBSF_ABCD_SUMMARY has 12 observations and 23 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+31         libname dis ".";
+NOTE: Libref DIS refers to the same physical library as MBSF.
+NOTE: Libref DIS was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_5d7562dfd3264a89a7b69d5407b651bc
+32
+33         /** Compiling the dataset for the CMS caregiver dissertation project**/
+34         /** Robert Schuldt**/
+35
+36         data mbsf;
+37         	set mbsf.mbsf_abcd_summary;
+38
+39         		if state_cnty_fips_cd_01 = state_cnty_fips_cd_01 then fips_check = 1;
+40         			else fips_cnty = 0;
+41         	run;
+
+NOTE: There were 12 observations read from the data set MBSF.MBSF_ABCD_SUMMARY.
+NOTE: The data set WORK.MBSF has 12 observations and 25 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+42
+43         proc freq data = mbsf;
+44         title 'Check on discrepencies in the Jan to Dec Fips code';
+45         title2 'By patient';
+46         table fips_check;
+47         run;
+NOTE: There were 12 observations read from the data set WORK.MBSF.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+48
+49         data mbsf_fips;
+50         	set mbsf;
+51         	if STATE_CODE in ('54', '55','56', '57','58','59','60','61','62','63','97','98','99') then delete;
+52
+53         	/*** There is no change amongst the Fips County Code from Jan to December for all patients, so we can just use this. Do not need
+54         	to merge in the SSA to FIPS crosswalk, because we already have it***/
+55         	fips = substr(STATE_CNTY_FIPS_CD_01, 1, 2);
+56         	if fips = 99 then delete;
+57         	fips_state = fipstate(fips);
+58         	fips_cnty = state_cnty_fips_cd_01;
+59         	** Age market **;
+60
+61         	if AGE_AT_END_REF_YR >= 65 then age_mark = 1;
+62         		else age_mark = 0;
+63
+64         	**Generating female variable**;
+65         	female = 0;
+66         	if SEX_IDENT_CD = '2' then female = 1;
+67         	if SEX_IDENT_CD = '0' then female = .;
+68
+69         	white = 0;
+70         	if rti_race_cd = '1' then white = 1;
+71         	if rti_race_cd = '0' then white = .;
+72
+73         	black = 0;
+74         	if rti_race_cd = '2' then black = 1;
+75         	if rti_race_cd = '0' then black = .;
+76
+77         	hispanic = 0;
+78         	if rti_race_cd = '5' then hispanic = 1;
+79         	if rti_race_cd = '0' then hispanic = .;
+80
+81         	other_race = 0;
+82         	if rti_race_cd = '3' then other_race = 1;
+83         	if rti_race_cd = '4' then other_race = 1;
+84         	if rti_race_cd = '6' then other_race = 1;
+85         	if rti_race_cd = '0' then other_race = .;
+86
+87         	if DUAL_ELGBL_MONS = 12 then dual = 1;
+88         		else dual = 0;
+89         	if 1 <= DUAL_ELGBL_MONS <12 then part_dual = 1;
+90         		else part_dual = 0;
+91
+92         	if BENE_HMO_CVRAGE_TOT_MONS = 0 then ffs= 1;
+93         		else ffs = 0;
+94
+95         		run;
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      56:5   57:24   58:14
+
+NOTE: There were 12 observations read from the data set WORK.MBSF.
+NOTE: The data set WORK.MBSF_FIPS has 11 observations and 36 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+96         proc freq;
+97         table MDCR_ENTLMT_BUYIN_IND_01;
+98         run;
+NOTE: There were 11 observations read from the data set WORK.MBSF_FIPS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+99         data part_ab;
+100        	set mbsf_fips;
+101        	array ab(12) MDCR_ENTLMT_BUYIN_IND_01 -- MDCR_ENTLMT_BUYIN_IND_12;
+102        	array partab(12) ab_month1 - ab_month12;
+103        		do index = 1 to 12;
+104        			if ab(index) = "3" | ab(index) = "C" then partab(index) = 1;
+105        				else partab(index) = 0;
+106        		end;
+107        	total_ab = sum(of ab_month1 - ab_month12);
+108        		run;
+
+NOTE: There were 11 observations read from the data set WORK.MBSF_FIPS.
+NOTE: The data set WORK.PART_AB has 11 observations and 50 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+109
+110        proc freq;
+111        table total_ab;
+112        run;
+NOTE: There were 11 observations read from the data set WORK.PART_AB.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+113
+114        data mbsf.mbsf_crit;
+115        	set part_ab;
+116        	where age_mark = 1 and ffs ne 0;
+117        	part_ab_full = 1;
+118        	keep bene_id state_code county_cd zip_cd fips_cnty DUAL_ELGBL_MONS  BENE_HMO_CVRAGE_TOT_MONS age_mark age_at_end_ref_yr bene_death_dt SEX_IDENT_CD female rti_race_cd white
+119        	black hispanic other_race dual part_dual ffs ab_month1 - ab_month12 MDCR_ENTLMT_BUYIN_IND_01 MDCR_ENTLMT_BUYIN_IND_12 fips fips_state;
+120        		run;
+
+NOTE: There were 7 observations read from the data set WORK.PART_AB.
+      WHERE (age_mark=1) and (ffs not = 0);
+NOTE: The data set MBSF.MBSF_CRIT has 7 observations and 36 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+

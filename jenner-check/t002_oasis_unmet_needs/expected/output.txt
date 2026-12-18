@@ -1,0 +1,72 @@
+                                       Check Management Variables for Any Values                                       1
+                                                                                   06:05 Friday, December 18, 2026
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                              un_adl    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                                   0           3       30.00             3        30.00
+                                   1           7       70.00            10       100.00
+
+                                                                  Cumulative    Cumulative
+                              un_iadl    Frequency     Percent     Frequency      Percent
+                              ------------------------------------------------------------
+                                    0           3       30.00             3        30.00
+                                    1           7       70.00            10       100.00
+
+                                                                  Cumulative    Cumulative
+                             un_mdctn    Frequency     Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                                    0           3       30.00             3        30.00
+                                    1           7       70.00            10       100.00
+
+                                                                  Cumulative    Cumulative
+                             un_equip    Frequency     Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                                    0           4       40.00             4        40.00
+                                    1           6       60.00            10       100.00
+
+                                                                  Cumulative    Cumulative
+                             un_prcdr    Frequency     Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                                    0           4       40.00             4        40.00
+                                    1           6       60.00            10       100.00
+
+                                                                   Cumulative    Cumulative
+                             un_sprvsn    Frequency     Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                                     0           4       40.00             4        40.00
+                                     1           6       60.00            10       100.00
+
+                                                                  Cumulative    Cumulative
+                             un_advcy    Frequency     Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                                    0           3       30.00             3        30.00
+                                    1           7       70.00            10       100.00
+                                            Check the M0100 variable values        06:05 Friday, December 18, 2026     2
+
+                                                   The FREQ Procedure
+
+                                                                       Cumulative    Cumulative
+                        M0100_ASSMT_REASON    Frequency     Percent     Frequency      Percent
+                        -----------------------------------------------------------------------
+                        01                          10      100.00            10       100.00
+                                        Check what kind of data in Severity Diag                                       3
+                                                                                   06:05 Friday, December 18, 2026
+
+                                                   The FREQ Procedure
+
+                                                                       Cumulative    Cumulative
+                        M1022_OTH_DGN1_SEV    Frequency     Percent     Frequency      Percent
+                        -----------------------------------------------------------------------
+                        01                           3       30.00             3        30.00
+                        03                           3       30.00             6        60.00
+                        05                           4       40.00            10       100.00
+
+                                                                        Cumulative    Cumulative
+                       M1100_PTNT_LVG_STUTN    Frequency     Percent     Frequency      Percent
+                       -------------------------------------------------------------------------
+                       01                             3       30.00             3        30.00
+                       03                             3       30.00             6        60.00
+                       05                             4       40.00            10       100.00

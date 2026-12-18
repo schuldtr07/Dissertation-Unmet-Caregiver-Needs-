@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_agency_outcomes",
+  "source_file": "Dissertation Code.sas",
+  "source_blob_sha": "4b37bf61ffddf2eea74cadfc9e8b46c94af8aa44",
+  "source_commit": "ee9cbfe5e6535ebcee37e1f0bcd9b12006497903",
+  "notes": "Agency-type merge against the provider-of-services file, outcome coding, outcome checks and PROC TABULATE. Runs on small stand-in full_set and POS files; the %sort helper is stubbed in autoexec in place of the script's %include."
+}

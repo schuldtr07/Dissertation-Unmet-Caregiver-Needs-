@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-18T06:05:15.209141Z",
+  "_captured_run_id": "r_5d7562dfd3264a89a7b69d5407b651bc",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set MBSF.MBSF_ABCD_SUMMARY has 12 observations and 23 variables.",
+    "NOTE: The data set WORK.MBSF has 12 observations and 25 variables.",
+    "NOTE: The data set WORK.MBSF_FIPS has 11 observations and 36 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
